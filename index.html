@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snippet — Finish 15-word life moments</title>
+<meta name="description" content="Snippet turns one daily 15-word prompt into a growing micro-memoir timeline. A tiny, private daily journal for iPhone.">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f5f5f7;
+    --card:#ffffff;
+    --text:#1d1d1f;
+    --text-soft:#6e6e73;
+    --line:rgba(0,0,0,0.08);
+    --accent:#007AFF;
+    --shadow:0 1px 3px rgba(0,0,0,0.04),0 8px 24px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000;
+      --bg-alt:#1c1c1e;
+      --card:#1c1c1e;
+      --text:#f5f5f7;
+      --text-soft:#a1a1a6;
+      --line:rgba(255,255,255,0.12);
+      --shadow:0 1px 3px rgba(0,0,0,0.4),0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;}
+  h1,h2,h3{letter-spacing:-0.02em;font-weight:600;margin:0;}
+
+  /* Hero */
+  .hero{text-align:center;padding-top:96px;padding-bottom:72px;}
+  .mark{
+    width:84px;height:84px;margin:0 auto 28px;display:block;
+    border-radius:20px;background:var(--bg-alt);
+    border:1px solid var(--line);padding:18px;
+  }
+  .wordmark{font-size:clamp(40px,8vw,64px);line-height:1.05;}
+  .subtitle{
+    margin:16px auto 0;color:var(--text-soft);
+    font-size:19px;font-weight:500;letter-spacing:0;
+  }
+  .valueprop{
+    margin:24px auto 0;max-width:620px;
+    font-size:clamp(20px,3.4vw,26px);font-weight:500;color:var(--text);
+  }
+  .pill{
+    display:inline-block;margin-top:36px;padding:14px 30px;
+    background:var(--accent);color:#fff;border-radius:14px;
+    font-size:17px;font-weight:600;
+  }
+  .pill:hover{text-decoration:none;opacity:0.92;}
+  .pill svg{vertical-align:-3px;margin-right:9px;}
+  .note{margin-top:16px;font-size:14px;color:var(--text-soft);}
+
+  /* Generic */
+  .eyebrow{
+    text-align:center;color:var(--accent);font-weight:600;
+    font-size:14px;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:14px;
+  }
+  .section-title{text-align:center;font-size:clamp(28px,5vw,38px);margin-bottom:12px;}
+  .section-sub{text-align:center;color:var(--text-soft);max-width:560px;margin:0 auto 56px;font-size:18px;}
+
+  /* Features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:30px 26px;box-shadow:var(--shadow);
+  }
+  .card .ico{width:34px;height:34px;color:var(--accent);margin-bottom:18px;display:block;}
+  .card h3{font-size:19px;margin-bottom:8px;}
+  .card p{margin:0;color:var(--text-soft);font-size:16px;}
+  .step-n{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:0.04em;display:block;margin-bottom:10px;}
+
+  /* Comparison */
+  .alt{background:var(--bg-alt);}
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:0 auto;
+  }
+  .plan{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:32px 28px;box-shadow:var(--shadow);
+  }
+  .plan.pro{border-color:var(--accent);}
+  .plan h3{font-size:22px;margin-bottom:4px;}
+  .price{font-size:15px;color:var(--text-soft);margin:0 0 22px;font-weight:500;}
+  .plan ul{list-style:none;margin:0;padding:0;}
+  .plan li{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:9px 0;font-size:16px;border-top:1px solid var(--line);
+  }
+  .plan li:first-child{border-top:none;}
+  .plan li svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:4px;}
+  .tag{
+    display:inline-block;font-size:12px;font-weight:600;color:var(--accent);
+    border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;
+  }
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:44px 0 60px;}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;}
+  .foot-links a{margin-right:22px;color:var(--text-soft);font-size:15px;}
+  .foot-links a:hover{color:var(--accent);}
+  .copyright{color:var(--text-soft);font-size:14px;}
+
+  @media (max-width:720px){
+    section{padding:60px 0;}
+    .grid{grid-template-columns:1fr;}
+    .compare{grid-template-columns:1fr;}
+    .hero{padding-top:64px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Snippet app mark">
+      <rect x="9" y="6" width="30" height="36" rx="5" fill="none" stroke="#007AFF" stroke-width="2.4"/>
+      <line x1="15" y1="16" x2="33" y2="16" stroke="#007AFF" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="15" y1="23" x2="33" y2="23" stroke="#007AFF" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="15" y1="30" x2="25" y2="30" stroke="#007AFF" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <h1 class="wordmark">Snippet</h1>
+    <p class="subtitle">Finish 15-word life moments</p>
+    <p class="valueprop">One daily prompt. Fifteen words. A timeline that quietly becomes your memoir.</p>
+    <a class="pill" href="#" aria-label="Download Snippet on the App Store">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.05 12.04c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.73-1.36-.14-2.65.8-3.34.8-.68 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.18-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.88 5.6c.6-.74 1.01-1.75.9-2.77-.87.04-1.94.59-2.57 1.31-.56.64-1.05 1.69-.92 2.68.97.07 1.97-.49 2.59-1.22z"/></svg>
+      Download on the App Store
+    </a>
+    <p class="note">Free on iPhone. iOS 17 or later.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="section-title">A ten-second habit</h2>
+    <p class="section-sub">No blank page. No streaks to chase. Just one small thought a day.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="step-n">Step 1</span>
+        <h3>Read today's prompt</h3>
+        <p>Each day a new reflective prompt rotates in, like "The moment I knew" or "Worst advice I took."</p>
+      </article>
+      <article class="card">
+        <span class="step-n">Step 2</span>
+        <h3>Finish it in 15 words</h3>
+        <p>A live word counter keeps it short. The fifteen-word ceiling is the whole point, so it never feels like a chore.</p>
+      </article>
+      <article class="card">
+        <span class="step-n">Step 3</span>
+        <h3>Watch it become a memoir</h3>
+        <p>Every answer auto-saves to a scrollable timeline that slowly grows into a micro-memoir of your life.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Why Snippet</p>
+    <h2 class="section-title">Small on purpose</h2>
+    <p class="section-sub">The constraints are the feature. Snippet is built to be opened, finished, and closed in a moment.</p>
+    <div class="grid">
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h10"/></svg>
+        <h3>Fifteen words, max</h3>
+        <p>The limit removes blank-page dread and makes a daily journaling habit feel like a tap, not an assignment.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v8m-4-4h8"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>One prompt a day</h3>
+        <p>The same prompt appears for everyone on the same day, generated on your device with no server and no account to set up.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16l-8-4-8 4z"/></svg>
+        <h3>Private by design</h3>
+        <p>Your words live on your device, with optional iCloud sync across your own devices. No trackers, no ads, no third-party SDKs.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2 class="section-title">Free to write. Pro to revisit.</h2>
+    <p class="section-sub">The core daily journal is free forever. Pro is a single $0.99 unlock that adds a few conveniences.</p>
+    <div class="compare">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">Always free</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>The daily rotating prompt</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Write and edit today's moment</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Your full timeline of moments</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Pro <span class="tag">One-time</span></h3>
+        <p class="price">$0.99 once, yours forever</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Everything in Free</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Search across every moment</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Year-grouped timeline view</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Plain-text export and share</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="copyright">Copyright 2026 Shimon Deitel. All rights reserved.</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:s0533495227@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
